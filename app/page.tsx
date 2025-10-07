@@ -21,7 +21,6 @@ function Note({ title, content, color }: { title: string; content: string; color
   );
 }
 
-
 const InteractableNote = withInteractable(Note, {
   componentName: "Note",
   description:
