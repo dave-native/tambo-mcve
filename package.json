@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@tambo-ai/react": "^0.55.0",
+    "@tambo-ai/react": "0.55.0",
     "next": "15.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",

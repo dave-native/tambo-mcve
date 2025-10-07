@@ -1,23 +1,27 @@
 "use client";
 
+import {useEffect, useState} from "react";
 import { withInteractable } from "@tambo-ai/react";
 import { z } from "zod";
 import { TamboChat } from "@/components/TamboChat";
 
-// Your existing component
-function Note({ title, content, color = "white" }: { title: string; content: string; color?: string }) {
-  console.log("🎨 Note rendering with color:", color);
+function Note({ title, content, color }: { title: string; content: string; color?: string }) {
+  const [currentColor, setCurrentColor] = useState(color);
+
+  useEffect(() => setCurrentColor(color), [color]);
+
+  console.log("🎨 Note rendering with color:", currentColor);
 
   return (
-    <div className={`note note-${color} p-4 rounded border mb-4`}>
+    <div className={`note note-${currentColor} p-4 rounded border mb-4`}>
       <h3 className="font-bold">{title}</h3>
       <p>{content}</p>
-      <div className="text-xs text-gray-500 mt-2">Color: {color}</div>
+      <div className="text-xs text-gray-500 mt-2">Color: {currentColor}</div>
     </div>
   );
 }
 
-// Make it interactable
+
 const InteractableNote = withInteractable(Note, {
   componentName: "Note",
   description:
@@ -29,14 +33,18 @@ const InteractableNote = withInteractable(Note, {
   }),
 });
 
-// Another simple component
+
 function Counter({ count, label }: { count: number; label: string }) {
-  console.log("🔢 Counter rendering with count:", count);
+  const [value, setValue] = useState(count);
+
+  useEffect(() => setValue(count), [count]);
+
+  console.log("🔢 Counter rendering with count:", value);
 
   return (
     <div className="counter p-4 border rounded mb-4">
       <span className="text-lg">
-        {label}: <strong>{count}</strong>
+        {label}: <strong>{value}</strong>
       </span>
     </div>
   );
@@ -51,7 +59,7 @@ const InteractableCounter = withInteractable(Counter, {
   }),
 });
 
-// Place both components in your app
+
 export default function Page() {
   return (
     <div className="p-8 max-w-2xl mx-auto">
